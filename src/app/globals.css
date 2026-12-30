@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FAF7F2;
+  --color-surface: #FFFFFF;
+  --color-border-warm: #E8DFD1;
+  --color-terracotta: #D96B43;
+  --color-terracotta-dark: #BF5832;
+  --color-olive: #5E7A60;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #1E9E52;
+  --color-amber-warm: #D99B26;
+  --color-ink: #2B241D;
+  --color-muted: #6E6256;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #2B241D;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(60%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  adopta-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: https://adopta.com.ar
+    container_name: adopta-web
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    ports:
+      - "${APP_BIND_HOST:-0.0.0.0}:${APP_PORT:-3005}:3000"
+    volumes:
+      - ./uploads:/app/data/uploads
+    networks:
+      - adopta-db_default
+
+networks:
+  adopta-db_default:
+    external: true

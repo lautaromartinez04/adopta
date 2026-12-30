@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: adoptaya-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: adoptaya
+      POSTGRES_PASSWORD: adoptaya_dev_password
+      POSTGRES_DB: adoptaya
+    ports:
+      - "5432:5432"
+    volumes:
+      - adoptaya_pgdata_dev:/var/lib/postgresql/data
+
+volumes:
+  adoptaya_pgdata_dev:

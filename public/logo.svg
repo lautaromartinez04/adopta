@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="adoptaya-grad" x1="6" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E67D55"/>
+      <stop offset="100%" stop-color="#C4512A"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo terracota con esquinas redondeadas -->
+  <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#adoptaya-grad)"/>
+  <!-- Techo minimalista bien separado arriba -->
+  <path
+    d="M15 37.5L50 16.5L85 37.5"
+    stroke="#FFFFFF"
+    stroke-width="8.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- 4 dedos clásicos en arco -->
+  <ellipse cx="29.5" cy="54.5" rx="5.5" ry="7.3" transform="rotate(-22 29.5 54.5)" fill="#FFF7EE"/>
+  <ellipse cx="42.5" cy="44.8" rx="5.7" ry="7.9" transform="rotate(-7 42.5 44.8)" fill="#FFF7EE"/>
+  <ellipse cx="57.5" cy="44.8" rx="5.7" ry="7.9" transform="rotate(7 57.5 44.8)" fill="#FFF7EE"/>
+  <ellipse cx="70.5" cy="54.5" rx="5.5" ry="7.3" transform="rotate(22 70.5 54.5)" fill="#FFF7EE"/>
+  <!-- Almohadilla plantar natural (sin forma de corazón) -->
+  <path
+    d="M50 58C42.5 58 37.5 64.2 34.2 71.2C31.5 77 33.4 83.2 39.2 84.5C43.2 85.4 46.2 83 50 83C53.8 83 56.8 85.4 60.8 84.5C66.6 83.2 68.5 77 65.8 71.2C62.5 64.2 57.5 58 50 58Z"
+    fill="#FFF7EE"
+  />
+</svg>

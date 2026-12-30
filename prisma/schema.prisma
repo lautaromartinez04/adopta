@@ -1,0 +1,205 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  SHELTER
+  ADMIN
+}
+
+enum Species {
+  DOG
+  CAT
+  RABBIT
+  BIRD
+  OTHER
+}
+
+enum PetStatus {
+  AVAILABLE
+  IN_PROCESS
+  ADOPTED
+}
+
+enum AgeCategory {
+  BABY
+  YOUNG
+  ADULT
+  SENIOR
+}
+
+enum AgeUnit {
+  MONTHS
+  YEARS
+  UNKNOWN
+}
+
+enum PetSize {
+  SMALL
+  MEDIUM
+  LARGE
+  NA
+}
+
+enum PetSex {
+  MALE
+  FEMALE
+  UNKNOWN
+}
+
+enum InquiryStatus {
+  PENDING
+  CONTACTED
+  CLOSED
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  name                String
+  email               String               @unique
+  passwordHash        String
+  whatsappPhone       String?
+  city                String?
+  role                Role                 @default(USER)
+  createdAt           DateTime             @default(now())
+  shelterProfile      ShelterProfile?
+  posts               PetPost[]
+  favorites           Favorite[]
+  inquiries           AdoptionInquiry[]
+  reports             Report[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model ShelterProfile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug               String   @unique
+  displayName        String
+  bio                String?
+  avatarUrl          String?
+  bannerUrl          String?
+  instagramHandle    String?
+  donationAlias      String?
+  donationHolderName String?
+  donationNote       String?
+  city               String?
+  province           String?
+  verified           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model PetPost {
+  id                    String            @id @default(cuid())
+  slug                  String            @unique
+  authorId              String
+  author                User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  name                  String?
+  species               Species
+  speciesOther          String?
+  status                PetStatus         @default(AVAILABLE)
+  ageCategory           AgeCategory
+  ageValue              Int?
+  ageUnit               AgeUnit           @default(UNKNOWN)
+  ageText               String?
+  size                  PetSize           @default(NA)
+  sex                   PetSex            @default(UNKNOWN)
+  breed                 String?
+  city                  String
+  province              String
+  description           String
+  vaccinated            Boolean           @default(false)
+  neutered              Boolean           @default(false)
+  dewormed              Boolean           @default(false)
+  goodWithKids          Boolean           @default(false)
+  goodWithDogs          Boolean           @default(false)
+  goodWithCats          Boolean           @default(false)
+  whatsappPhone         String
+  renewedAt             DateTime          @default(now())
+  renewalReminderSentAt DateTime?
+  expiresAt             DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  photos                PetPhoto[]
+  favorites             Favorite[]
+  inquiries             AdoptionInquiry[]
+  reports               Report[]
+
+  @@index([species, status])
+  @@index([city, province])
+  @@index([renewedAt])
+}
+
+model PetPhoto {
+  id        String  @id @default(cuid())
+  petPostId String
+  petPost   PetPost @relation(fields: [petPostId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int     @default(0)
+
+  @@index([petPostId, sortOrder])
+}
+
+model Favorite {
+  userId    String
+  petPostId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  petPost   PetPost  @relation(fields: [petPostId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, petPostId])
+}
+
+model AdoptionInquiry {
+  id            String        @id @default(cuid())
+  petPostId     String
+  petPost       PetPost       @relation(fields: [petPostId], references: [id], onDelete: Cascade)
+  senderId      String?
+  sender        User?         @relation(fields: [senderId], references: [id], onDelete: SetNull)
+  senderName    String
+  senderContact String
+  message       String
+  status        InquiryStatus @default(PENDING)
+  createdAt     DateTime      @default(now())
+
+  @@index([petPostId])
+}
+
+model Report {
+  id         String       @id @default(cuid())
+  petPostId  String
+  petPost    PetPost      @relation(fields: [petPostId], references: [id], onDelete: Cascade)
+  reporterId String?
+  reporter   User?        @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+  reason     String
+  details    String?
+  status     ReportStatus @default(OPEN)
+  createdAt  DateTime     @default(now())
+
+  @@index([petPostId, status])
+}
